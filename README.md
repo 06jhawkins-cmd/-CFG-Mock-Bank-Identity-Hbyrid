@@ -122,3 +122,34 @@
 ![Binding Okta Dashboard Application to the Zero Trust Bank Teller Policy](saturday_2_app_policy_binding.png)
 
 ---
+# Phase 2: Joiner-Mover-Leaver (JML) Lifecycle Automation — Part 1: Joiner
+
+## What I Did
+
+In this lab, I simulated the **Joiner** stage of an enterprise Identity Lifecycle by automating employee onboarding from an HR CSV file (`C:\NewestBankStaff.csv`) into on-premises Active Directory (`cfgmockbank.local`) using PowerShell, then syncing that new user into Okta via the **Okta Active Directory Agent** so their cloud identity was provisioned automatically without manual admin entry.
+
+## Why This Matters in IAM
+
+* **Active Directory as the Source of Truth:** In hybrid enterprise environments, IAM teams never manually create cloud accounts one by one in Okta. User identities originate from HR data, get provisioned into on-premises Active Directory first, and flow downstream to cloud identity providers automatically.
+* **Standardized PowerShell Provisioning:** Using a PowerShell `switch` statement to map HR departments (`Branch Operations`, `Management`, `Accounting`, `Human Resources`) directly to their target Organizational Units (`OU=HR,OU=Bank_Staff,DC=cfgmockbank,DC=local`) eliminates human error and guarantees consistent UPNs and email attributes across all new hires.
+* **Real-World Sync Troubleshooting:** Getting a hybrid AD-to-Okta pipeline working cleanly requires verifying every link in the chain—confirming the AD account is enabled (`Enabled = True`), matching `mail` and `UserPrincipalName` attributes (`canochie@cfgmockbank.local`), keeping the Okta AD Agent updated, and managing tenant licensing limits.
+
+## Walkthrough & Verification
+
+### 1. Automated HR-to-AD User Provisioning via PowerShell
+
+I ran a PowerShell onboarding script on my domain controller (`CFG-Bank-DC01`) that imported `C:\NewestBankStaff.csv`, evaluated the employee's department (`Human Resources`), and automatically created **Chima Anochie** (`canochie@cfgmockbank.local`) inside `OU=HR,OU=Bank_Staff,DC=cfgmockbank,DC=local` with a temporary password forced to reset at first logon.
+
+![PowerShell HR Onboarding Script](images01-powershell-joiner-script.png)
+
+### 2. Verified Account Placement in Active Directory Users and Computers (ADUC)
+
+Next, I opened **Active Directory Users and Computers** on `CFG-Bank-DC01` and navigated to `cfgmockbank.local > Bank_Staff > HR` to verify that Chima Anochie's user object landed in the correct Organizational Unit and was enabled for directory synchronization.
+
+![ADUC HR Organizational Unit Verification](images02-aduc-hr-ou-verification.png)
+
+### 3. Synced & Activated Cloud Identity in Okta via the Okta AD Agent
+
+Finally, I ran an import in the **Okta Admin Console** (`https://okta.com`) through my Active Directory integration (`cfgmockbank.local`). The Okta AD Agent detected the new user in the `HR` OU, provisioned his account as **Profile sourced by Active Directory**, and activated **Chima Anochie** (`canochie@cfgmockbank.local`) in **Directory > People**.
+
+![Okta Active User Profile Sourced by Active Directory](images03-okta-active-joiner-profile.png)
