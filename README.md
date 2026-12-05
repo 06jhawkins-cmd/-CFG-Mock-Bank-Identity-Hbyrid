@@ -153,3 +153,8 @@ Next, I opened **Active Directory Users and Computers** on `CFG-Bank-DC01` and n
 Finally, I ran an import in the **Okta Admin Console** (`https://okta.com`) through my Active Directory integration (`cfgmockbank.local`). The Okta AD Agent detected the new user in the `HR` OU, provisioned his account as **Profile sourced by Active Directory**, and activated **Chima Anochie** (`canochie@cfgmockbank.local`) in **Directory > People**.
 
 ![Okta Active User Profile Sourced by Active Directory](images03-okta-active-joiner-profile.png)
+
+## Troubleshooting & Lessons Learned
+
+* **Enabling PowerShell-Created AD Accounts (`-Enabled $true`):** During my initial import test, the Okta AD Agent scanned Chima's account (`1 users scanned`) but skipped provisioning him (`0 new users imported`). Inspecting the account in PowerShell revealed that `New-ADUser` defaults to `Enabled = False` unless `-Enabled $true` is explicitly passed in the onboarding script, and Okta ignores disabled AD accounts during new-user creation. Running `Enable-ADAccount` immediately resolved the skip.
+* **Managing Okta Integrator Free Plan Directory Limits:** When confirming imported users, Okta threw a `500 Internal Server Error` because my tenant had reached its total user ceiling from an earlier bulk test import of mock bank staff. By auditing **Directory > People** and permanently deleting unused **Staged** users, I freed up directory slots and bypassed the tenant cap so new Joiner accounts could provision and activate cleanly.
