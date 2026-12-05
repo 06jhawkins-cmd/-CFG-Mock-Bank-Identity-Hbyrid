@@ -1,0 +1,41 @@
+PS C:\Users\Administrator> "FirstName,LastName,SamAccountName,Title,Department"| Out-File -FilePath "C:/NewestBankStaff.csv" -Encoding ascii
+"Chima,Anochie,canochie,HR Generalist,Human Resources"| Out-File -FilePath "C:/NewestBankStaff.csv" -Append -Encoding ascii
+ Write-Host "Csv Sucesfully Created at C:/NewestBankStaff.csv" -ForegroundColor  Green
+Csv Sucesfully Created at C:/NewestBankStaff.csv
+
+Import-Module ActiveDirectory
+
+$NewEmployees = Import-Csv -Path "C:\NewestBankStaff.csv"
+
+foreach ($User in $NewEmployees) {
+
+    switch ($User.Department) {
+        "Branch Operations" { $TargetOU = "OU=Tellers,OU=Bank_Staff,DC=cfgmockbank,DC=local" }
+        "Management"        { $TargetOU = "OU=Managers,OU=Bank_Staff,DC=cfgmockbank,DC=local" }
+        "Accounting"        { $TargetOU = "OU=Accounting,OU=Bank_Staff,DC=cfgmockbank,DC=local" }
+        "Human Resources"   { $TargetOU = "OU=HR,OU=Bank_Staff,DC=cfgmockbank,DC=local" }
+    }
+
+    $UserAttributes = @{
+        Name                  = "$($User.FirstName) $($User.LastName)"
+        GivenName             = $User.FirstName
+        Surname               = $User.LastName
+        SamAccountName        = $User.SamAccountName
+        UserPrincipalName     = "$($User.SamAccountName)@cfgmockbank.local"
+        Path                  = $TargetOU
+        AccountPassword       = (ConvertTo-SecureString "Reset2026!" -AsPlainText -Force)
+        ChangePasswordAtLogon = $true
+    }
+
+    
+    try {
+    New-ADUser @UserAttributes -ErrorAction Stop
+
+    Write-Host "SUCCESS: Created user and placed user into $TargetOU $($User.SamAccountName)" -ForegroundColor Green
+}
+catch {
+    Write-Host "ERROR: Failed to create user $($User.SamAccountName)" -ForegroundColor Red
+    Write-Host "Reason: $($_.Exception.Message)"
+
+}
+}
