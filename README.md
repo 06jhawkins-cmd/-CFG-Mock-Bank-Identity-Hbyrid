@@ -158,3 +158,49 @@ Finally, I ran an import in the **Okta Admin Console** (`https://okta.com`) thro
 
 * **Enabling PowerShell-Created AD Accounts (`-Enabled $true`):** During my initial import test, the Okta AD Agent scanned Chima's account (`1 users scanned`) but skipped provisioning him (`0 new users imported`). Inspecting the account in PowerShell revealed that `New-ADUser` defaults to `Enabled = False` unless `-Enabled $true` is explicitly passed in the onboarding script, and Okta ignores disabled AD accounts during new-user creation. Running `Enable-ADAccount` immediately resolved the skip.
 * **Managing Okta Integrator Free Plan Directory Limits:** When confirming imported users, Okta threw a `500 Internal Server Error` because my tenant had reached its total user ceiling from an earlier bulk test import of mock bank staff. By auditing **Directory > People** and permanently deleting unused **Staged** users, I freed up directory slots and bypassed the tenant cap so new Joiner accounts could provision and activate cleanly.
+
+# Phase 2: Joiner-Mover-Leaver (JML) Lifecycle Automation — Part 2: Mover
+
+## What I Did
+
+In this lab, I simulated the **Mover** stage of an enterprise Identity Lifecycle by transitioning **Chima Anochie** (`canochie@cfgmockbank.local`) from Human Resources to a Branch Manager role. Using PowerShell scripts on my on-premises domain controller (`CFG-Bank-DC01`), I assigned him to an HR security group (`SG Human Resources`) as a baseline, executed an automated group swap removing him from HR and adding him to `SG-Branch-Managers`, and synced those changes into Okta via the **Okta Active Directory Agent** so his application entitlements updated automatically with zero privilege creep.
+
+## Why This Matters in IAM
+
+* **Preventing Privilege Creep:** When employees transfer departments or get promoted, leaving old security group memberships behind accumulates unnecessary access over time. Automating both the removal of old access (`SG Human Resources`) and the addition of new access (`SG-Branch-Managers`) enforces the **Principle of Least Privilege**.
+* **Group-Based Application Entitlements (RBAC):** In Okta, cloud applications (`CFG Bank Portal` for HR and `Okta Access Certification Reviews` for Branch Managers) are bound to AD-synced security groups rather than individual users. Updating a user's group membership in Active Directory automatically revokes old cloud apps and provisions new ones downstream.
+* **Hybrid Directory Troubleshooting:** Troubleshooting why an AD security group wasn't syncing memberships into Okta reinforced how naming conventions (avoiding spaces in group names like `SG-Human-Resources` vs. `SG Human Resources`) and resolving pending import queue records directly impact downstream synchronization.
+
+## Walkthrough & Verification
+
+### 1. Baseline HR Security Group Assignment in PowerShell
+
+First, I ran a PowerShell script on `CFG-Bank-DC01` using `Add-ADGroupMember` with `try/catch` error handling to place Chima Anochie (`canochie`) into the Human Resources security group (`SG Human Resources`) as his starting baseline before transferring roles.
+
+![PowerShell Add User to HR Security Group](images04-powershell-add-hr-group.png)
+
+### 2. Verified Baseline HR Group Membership & Application Access in Okta
+
+After syncing with Active Directory, I confirmed inside the **Okta Admin Console** that Chima Anochie appeared as an Active member of `SG-Human-Resources`, which automatically granted him access to the **`CFG Bank Portal`** application.
+
+![Okta SG-Human-Resources Member Verification](images05-okta-hr-group-member.png)
+
+![Okta CFG Bank Portal App Assignment](images06-okta-hr-app-assignment.png)
+
+### 3. Automated Department Transfer & Group Swap via PowerShell
+
+Next, I executed a PowerShell Mover script on `CFG-Bank-DC01` that wrapped both `Remove-ADGroupMember` and `Add-ADGroupMember` in `try/catch` blocks—removing `canochie` from `SG Human Resources` and adding him to `SG-Branch-Managers` in a single automated workflow.
+
+![PowerShell Mover Group Swap Script](images07-powershell-mover-group-swap.png)
+
+### 4. Verified New Manager Access & Zero Privilege Creep in Okta
+
+Finally, I ran an import in Okta and verified both security groups in **Directory > Groups**:
+* **`SG-Branch-Managers`:** Confirmed Chima Anochie was automatically added to the Branch Managers group and provisioned access to **`Okta Access Certification Reviews`**.
+* **`SG-Human-Resources`:** Confirmed Chima Anochie was completely removed (`Showing 0 of 0`), verifying that his previous HR access and `CFG Bank Portal` entitlement were revoked automatically.
+
+![Okta SG-Branch-Managers Member Verification](images08-okta-managers-group-member.png)
+
+![Okta Access Certification Reviews App Assignment](images09-okta-managers-app-assignment.png)
+
+![Okta SG-Human-Resources Revoked Verification](images10-okta-hr-group-revoked.png)
