@@ -93,7 +93,7 @@
 ###  2. The Step-by-Step Security Fix
 * **Step 1: Resolving Staged User Group Mappings:** After last weekend's import, my synced Okta groups looked empty because Okta does not assign group memberships to Staged  users—and my test user teller3 lived outside my filtered OU=Bank_Staff scope. I activated a synced employee profile (employee944) inside Okta, added them to SG-Teller-Team on my on-premises Domain Controller, and ran an Incremental Import to sync the group membership cleanly.
 * **Step 2: Building the Zero Trust App Sign-In Policy:** I navigated to **Security then Authentication Policy's then App Sign in and created a custom perimeter policy to isolate teller authentication rules from general staff.
-* **Step 3: Enforcing Phishing-Resistant MFA Rules:** I configured a Priority 1 rule (`Strict Teller MFA Enforcement`) targeting SG-Teller-Team and set the access requirement to Password+ Another factor (Okta Verify Fast Pass) with user interaction required.
+* **Step 3: Enforcing Phishing-Resistant MFA Rules:** I configured a Priority 1 rule (Strict Teller MFA Enforcement) targeting SG-Teller-Team and set the access requirement to Password+ Another factor (Okta Verify Fast Pass) with user interaction required.
 
 ![Enabling Priority 1 Strict Teller MFA Enforcement Rule in Okta App Sign-In Policy](friday_2_teller_mfa_policy.png)
 
