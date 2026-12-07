@@ -91,9 +91,9 @@
 * **The Zero Trust Solution:** I built a targeted App Sign In policy in Okta Zero Trust  Bank Teller Perimeter that evaluates sessions top-to-bottom. By scoping a priority rule specifically to SG Teller Team  Okta enforces Step Up Authentication (requiring a password plus a phishing-resistant possession factor (like Okta Verify Fast Pass) only when tellers access protected apps, while keeping low-risk SSO sessions frictionless.
 
 ###  2. The Step-by-Step Security Fix
-* **Step 1: Resolving Staged User Group Mappings:** After last weekend's import, my synced Okta groups looked empty because Okta does not assign group memberships to Staged  users—and my test user `teller3` lived outside my filtered `OU=Bank_Staff` scope. I activated a synced employee profile (`employee944`) inside Okta, added them to `SG-Teller-Team` on my on-premises Domain Controller, and ran an Incremental Import to sync the group membership cleanly.
+* **Step 1: Resolving Staged User Group Mappings:** After last weekend's import, my synced Okta groups looked empty because Okta does not assign group memberships to Staged  users—and my test user teller3 lived outside my filtered OU=Bank_Staff scope. I activated a synced employee profile (employee944) inside Okta, added them to SG-Teller-Team on my on-premises Domain Controller, and ran an Incremental Import to sync the group membership cleanly.
 * **Step 2: Building the Zero Trust App Sign-In Policy:** I navigated to **Security then Authentication Policy's then App Sign in and created a custom perimeter policy to isolate teller authentication rules from general staff.
-* **Step 3: Enforcing Phishing-Resistant MFA Rules:** I configured a Priority 1 rule (`Strict Teller MFA Enforcement`) targeting `SG-Teller-Team` and set the access requirement to Password+ Another factor (Okta Verify Fast Pass) with user interaction required.
+* **Step 3: Enforcing Phishing-Resistant MFA Rules:** I configured a Priority 1 rule (`Strict Teller MFA Enforcement`) targeting SG-Teller-Team and set the access requirement to Password+ Another factor (Okta Verify Fast Pass) with user interaction required.
 
 ![Enabling Priority 1 Strict Teller MFA Enforcement Rule in Okta App Sign-In Policy](friday_2_teller_mfa_policy.png)
 
@@ -108,12 +108,12 @@
 
 ###  1. Why I Combined Network Zones with MFA
 * **The Security Problem:** MFA alone proves *who* is logging in, but it doesn't prove *where* they are standing. In a cloud environment, if a hacker steals a teller's password and tries to spam their phone with MFA push requests from outside the bank, a password + MFA rule alone still lets them trigger prompts.
-* **The Zero Trust Solution:** I built a cloud **Network Zone** (`CFG Bank Branch Perimeter`) to define our trusted branch IP range (`203.0.113.0/24`) and layered it into my App Sign-In Policy. By evaluating location context *before* MFA, Okta immediately blocks any teller login coming from outside the branch perimeter while enforcing **Password + Okta Verify FastPass** for legitimate in-branch sessions.
+* **The Zero Trust Solution:** I built a cloud Network Zone (CFG Bank Branch Perimeter) to define our trusted branch IP range (203.0.113.0/24) and layered it into my App Sign-In Policy. By evaluating location context before MFA, Okta immediately blocks any teller login coming from outside the branch perimeter while enforcing Password + Okta Verify FastPass for legitimate in-branch sessions.
 
 ### 🛠️ 2. The Step-by-Step Security Fix
-* **Step 1: Defining the Trusted Branch IP Zone:** I navigated to **Security -> Networks** in Okta and created an IP Zone (`CFG Bank Branch Perimeter`) scoped to `203.0.113.0/24` to represent our physical branch network boundary.
-* **Step 2: Layering Top-to-Bottom Conditional Access Rules:** Inside my `Zero Trust - Bank Teller Perimeter` policy, I set **Priority 1 (`Block Off-Premises Teller Access`)** to **Denied** whenever a member of `SG-Teller-Team` connects from outside `CFG Bank Branch Perimeter`, and placed **Priority 2 (`Strict Teller MFA Enforcement`)** underneath to require **Password + Okta Verify FastPass** inside the branch zone.
-* **Step 3: Binding the Policy to an Application:** Under the **Apps** tab of the policy, I assigned the **Okta Dashboard** application so these conditional access guardrails actively evaluate live user sign-ins.
+* **Step 1: Defining the Trusted Branch IP Zone:** I navigated to Security -> Networks in Okta and created an IP Zone (CFG Bank Branch Perimeter) scoped to 203.0.113.0/24 to represent my physical branch network boundary.
+* **Step 2: Layering Top-to-Bottom Conditional Access Rules:** Inside my Zero Trust - Bank Teller Perimeter policy, I set Priority 1 `Block Off-Premises Teller Access)** to Denied whenever a member of SG-Teller-Team connects from outside CFG Bank Branch Perimeter, and placed **Priority 2 (Strict Teller MFA Enforcement)** underneath to require Password + Okta Verify FastPass inside the branch zone.
+* **Step 3: Binding the Policy to an Application:** Under the Apps tab of the policy, I assigned the Okta Dashboard application so these conditional access guardrails actively evaluate live user sign-ins.
 
 ![Creating the CFG Bank Branch Perimeter IP Zone in Okta Networks](saturday_2_network_zone.png)
 
