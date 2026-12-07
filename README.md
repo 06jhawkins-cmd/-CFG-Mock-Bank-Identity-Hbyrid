@@ -204,3 +204,53 @@ Finally, I ran an import in Okta and verified both security groups in **Director
 ![Okta Access Certification Reviews App Assignment](images09-okta-managers-app-assignment.png)
 
 ![Okta SG-Human-Resources Revoked Verification](images10-okta-hr-group-revoked.png)
+
+
+# Phase 2: Joiner-Mover-Leaver (JML) Lifecycle Automation — Part 3: Leaver
+
+## What I Did
+
+In this lab, I simulated a realistic, end-to-end **Leaver** offboarding workflow for **Chima Anochie** (`canochie@cfgmockbank.local`). Rather than taking the common shortcut of simply disabling an Active Directory account and assuming access is cut off, I configured a live **SAML 2.0 Single Sign-On (SSO)** session first so I could test and verify the full enterprise offboarding sequence: immediately revoking active Okta sessions and OAuth tokens, disabling the AD account and stripping security group memberships (`SG-Branch-Managers`) via PowerShell, syncing the deactivation downstream into Okta, and verifying that re-authentication was completely blocked.
+
+## Why This Matters in IAM
+
+* **Why Simply Disabling an Account Is Not Enough:** A common mistake in basic IT administration is assuming that disabling an Active Directory user immediately locks them out everywhere. In reality, if a user already has an active SSO session or valid OAuth/OIDC refresh tokens in their browser, they can continue accessing cloud resources until those tokens expire or the next directory sync runs.
+* **Defense-in-Depth Offboarding:** A complete enterprise Leaver process requires four coordinated controls:
+  1. **Immediate Cloud Session & Token Revocation:** Clearing active IdP sessions and revoking OAuth tokens in Okta so live browser sessions terminate right away.
+  2. **Source-of-Truth Account Disablement:** Disabling the on-premises AD account (`Disable-ADAccount`) so delegated authentication fails immediately.
+  3. **Group & Entitlement Stripping:** Removing the user from privileged security groups (`SG-Branch-Managers`) so no lingering permissions remain if the account is ever re-enabled for an audit or legal hold.
+  4. **Downstream Deprovisioning Sync:** Running an AD-to-Okta import so Okta automatically flips the user's cloud profile to `Deactivated` and removes all assigned applications.
+
+## Walkthrough & Verification
+
+### 1. Configured SAML 2.0 SSO & Established an Active User Session
+
+Before offboarding Chima Anochie, I configured **SAML 2.0** on his assigned application (**`Okta Access Certification Reviews`**) via `SG-Branch-Managers`, signed in as `canochie@cfgmockbank.local` in a separate browser session, and verified in the **Okta System Log** (`DebugData`) that a live **`SignOnMode: SAML 2.0`** assertion was issued for his session.
+
+![SAML 2.0 Enabled App Assignment](images11-saml-app-assignment.png)
+
+![Okta System Log SAML 2.0 Assertion Verification](images12-okta-syslog-saml-assertion.png)
+
+### 2. Immediately Revoked Active Okta Sessions & OAuth Tokens
+
+To simulate an urgent termination where active cloud sessions cannot be left open waiting for a scheduled sync, I navigated to **Directory > People > Chima Anochie > More Actions > Clear User Sessions** and revoked his active sessions and tokens (`Sessions cleared and tokens revoked`).
+
+![Okta Clear User Sessions and Revoke Tokens](images13-okta-clear-user-sessions.png)
+
+### 3. Automated AD Account Disablement & Group Removal via PowerShell
+
+Next, I executed a PowerShell offboarding script on `CFG-Bank-DC01` using `try/catch` error handling to disable Chima's Active Directory account (`Disable-ADAccount`) and strip him from `SG-Branch-Managers` (`Remove-ADGroupMember`).
+
+![PowerShell Leaver Offboarding Script](images14-powershell-leaver-script.png)
+
+### 4. Synced Downstream Deactivation & Verified Blocked SSO Login
+
+Finally, I ran an **Incremental import** in Okta (`1 users removed`, `1 existing groups updated`) and verified the end-to-end lockout:
+* **Okta Profile Deactivated:** Chima Anochie's status automatically changed to **`Deactivated`** (`No apps assigned to this user`), freeing up his active license seat (`4 of 10 Active users`).
+* **SSO Re-Authentication Blocked:** Attempting to sign back into the Okta dashboard as `canochie@cfgmockbank.local` failed with **`Unable to sign in`**, confirming complete access revocation across both on-premises Active Directory and cloud SSO.
+
+![Okta Incremental Import User Removed](images15-okta-import-user-removed.png)
+
+![Okta User Profile Deactivated and Apps Revoked](images16-okta-user-deactivated-profile.png)
+
+![Okta SSO Login Blocked Verification](images17-okta-sso-login-blocked.png)
