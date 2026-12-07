@@ -1,0 +1,20 @@
+Import-Module ActiveDirectory
+
+$User = "canochie"
+$TargetGroup = "SG-Branch-Managers"
+
+try {
+    Disable-ADAccount -Identity $User
+    Write-Host "$User Successfully Disabled" -ForegroundColor Green
+}
+catch {
+    Write-Error "$User Could not be Disabled $($_.Exception.Message)"
+}
+
+try {
+    Remove-ADGroupMember -Identity $TargetGroup -Members $User
+    Write-Host "$User Successfully Removed from $TargetGroup" -ForegroundColor Yellow
+}
+catch {
+    Write-Error "$User could not be removed from $TargetGroup $($_.Exception.Message)"
+}
