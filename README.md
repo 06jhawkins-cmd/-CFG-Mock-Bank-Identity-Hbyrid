@@ -112,7 +112,7 @@
 
 ### 🛠️ 2. The Step-by-Step Security Fix
 * **Step 1: Defining the Trusted Branch IP Zone:** I navigated to Security -> Networks in Okta and created an IP Zone (CFG Bank Branch Perimeter) scoped to 203.0.113.0/24 to represent my physical branch network boundary.
-* **Step 2: Layering Top-to-Bottom Conditional Access Rules:** Inside my Zero Trust - Bank Teller Perimeter policy, I set Priority 1 `Block Off-Premises Teller Access)** to Denied whenever a member of SG-Teller-Team connects from outside CFG Bank Branch Perimeter, and placed **Priority 2 (Strict Teller MFA Enforcement)** underneath to require Password + Okta Verify FastPass inside the branch zone.
+* **Step 2: Layering Top-to-Bottom Conditional Access Rules:** Inside my Zero Trust - Bank Teller Perimeter policy, I set Priority 1 Block Off-Premises Teller Access)** to Denied whenever a member of SG-Teller-Team connects from outside CFG Bank Branch Perimeter, and placed **Priority 2 (Strict Teller MFA Enforcement)** underneath to require Password + Okta Verify FastPass inside the branch zone.
 * **Step 3: Binding the Policy to an Application:** Under the Apps tab of the policy, I assigned the Okta Dashboard application so these conditional access guardrails actively evaluate live user sign-ins.
 
 ![Creating the CFG Bank Branch Perimeter IP Zone in Okta Networks](saturday_2_network_zone.png)
