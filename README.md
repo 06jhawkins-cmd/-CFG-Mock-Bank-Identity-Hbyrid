@@ -17,7 +17,7 @@
 * **The Agent Solution:** I deployed the **Okta Active Directory Agent**. This software runs as a background service on my server. It creates a safe, one-way outbound tunnel up to my cloud admin panel. It reaches out to pull cloud tasks securely without exposing my server to the open internet.
 
 ###  2. The Step-by-Step Security Fix
-* **Step 1: Troubleshooting the 1% Registry Crash:** During my initial setup, the installer crashed at the 1% mark with a **"Failed to configure Update Client"** system error. This happened because broken service links were stuck inside the operating system background memory cache.
+* **Step 1: Troubleshooting the 1% Registry Crash:** During my initial setup, the installer crashed at the 1% mark with a Failed to configure update client system error. This happened because broken service links were stuck inside the operating system background memory cache.
 * **Step 2: Clearing out the Stuck Configuration:** I went into my program files folder and wiped out the physical folder remnants. Next, i restarted my computer which completely cleared out the frozen background memory tokens.
 * **Step 3: Successful Software Deployment: After that i was able to successfully install the OKTA Agent on my computer 
 * **Step 4: Running the Defensive Service Validation Audit:** I used my custom PowerShell workspace to audit the Windows background layer. The script confirmed that the brand-new cloud connector engine is alive and actively running in the background.
