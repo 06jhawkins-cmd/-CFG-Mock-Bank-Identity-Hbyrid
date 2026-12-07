@@ -18,8 +18,8 @@
 
 ###  2. The Step-by-Step Security Fix
 * **Step 1: Troubleshooting the 1% Registry Crash:** During my initial setup, the installer crashed at the 1% mark with a **"Failed to configure Update Client"** system error. This happened because broken service links were stuck inside the operating system background memory cache.
-* **Step 2: Clearing out the Stuck Configuration:** I went into my program files folder and wiped out the physical folder remnants. Next, I used my system power console to trigger a full **Server Restart**, which completely cleared out the frozen background memory tokens.
-* **Step 3: Successful Software Deployment:** I passed my exact base tenant web link into the installer configurations. The wizard successfully completed the cryptographic security handshake, built its local service user account, and finished with an absolute status layout of **Installation completed**.
+* **Step 2: Clearing out the Stuck Configuration:** I went into my program files folder and wiped out the physical folder remnants. Next, i restarted my computer which completely cleared out the frozen background memory tokens.
+* **Step 3: Successful Software Deployment: After that i was able to successfully install the OKTA Agent on my computer 
 * **Step 4: Running the Defensive Service Validation Audit:** I used my custom PowerShell workspace to audit the Windows background layer. The script confirmed that the brand-new cloud connector engine is alive and actively running in the background.
 
 ![Overcoming Broken System Memory Links to Finish the Agent Installation](friday_1_installation_success.png)
@@ -39,13 +39,13 @@
 
 ###  1. Why I Set Up Folder Filtering Before Synchronization
 * **The Messy Data Problem:** By default, an Active Directory database is packed with hundreds of built-in computer background files and system service accounts. If I sync the whole server blindly, these junk system profiles will clutter my cloud dashboard and break compliance tracking.
-* **The Filtering Solution:** I logged into my Okta Cloud Admin console and configured directory boundaries. I unchecked all default system containers and locked my configuration down to look **only** at my custom **bank_staff** folder drawer. This ensures my cloud registry remains completely clean and restricted to real human bank employees.
+* **The Filtering Solution:** I logged into my Okta Cloud Admin console and configured directory boundaries. I unchecked all default system containers and locked my configuration down to look only at my custom bank staff folder drawer. This ensures my cloud registry remains completely clean and restricted to real human bank employees.
 
 ###  2. The Step-by-Step Security Fix
-* **Step 1: Constraining Cloud Directory Scope:** I mapped my user and group sync rules inside the Okta Admin setup wizard, checking only the parent **bank_staff** directory and its operational department sub-drawers. I explicitly left default system folders like `computers`, `foreignsecurityprincipals`, and `managed service accounts` completely unchecked to protect my data scope.
-* **Step 2: Confirming Live Agent Health:** I navigated to the **Agent Monitors** dashboard inside my Okta console. The panel verified a clean **Operational** status with a green checkbox, proving my outbound server tunnel is actively running version 3.23.0 in the background.
-* **Step 3: Engineering a Defensive Pre-Check Tool:** I wrote an automated infrastructure audit script inside my PowerShell workspace. I wrapped the code in a defensive **try/catch** trap to ensure any unexpected active directory connection errors would get caught safely before execution.
-* **Step 4: Calculating the On-Premises Launchpad Baseline:** I ran the completed validation tool. The script scanned my database folders from the top down and recorded an exact user baseline score: **3,052 identity cards are completely primed for cloud sync**.
+* **Step 1: Constraining Cloud Directory Scope:** I mapped my user and group sync rules inside the Okta Admin setup wizard, checking only the parent bank_staff directory and its operational department sub-drawers. I explicitly left default system folders like `computers`, `foreignsecurityprincipals`, and `managed service accounts` completely unchecked to protect my data scope.
+* **Step 2: Confirming Live Agent Health:** I navigated to the **Agent Monitors** dashboard inside my Okta console. The panel verified a clean Operational status with a green checkbox, proving my outbound server tunnel is actively running version 3.23.0 in the background.
+* **Step 3: Engineering a Defensive Pre-Check Tool:** I wrote an audit script inside my PowerShell workspace. This was to find out how many users i had inside my Active Directory Enviorment I wrapped the code in a defensive try/catch trap to ensure any unexpected active directory connection errors would get caught safely before execution.
+* **Step 4: Calculating the On-Premises Launchpad Baseline:** I ran The script and it  scanned my database folders from the top down and recorded an exact user baseline score: **3,052 identity cards are completely primed for cloud sync**.
 
 ![Isolating Target Organizational Units inside the Okta Setup Wizard](saturday_1_ou_filtering.png)
 
@@ -67,9 +67,9 @@
 ##  Phase 3 Architecture: Full Directory Ingestion & Cloud Migration Proof
 
 ### 🛠️ The Step-by-Step Security Fix
-* **Step 1: Launching the Cloud Conveyor Belt:** I went into the directory integrations hub inside my Okta Developer dashboard, opened the manual import console, and hit the **Full Import** switch to kick off my background sync agent.
+* **Step 1: Launching the Cloud Conveyor Belt:** I went into the directory integrations hub inside my Okta Developer dashboard, opened the manual import console, and hit the Full Import switch to kick off my background sync agent.
 * **Step 2: Processing the Core Handshake:** The local background agent read the filtered folder paths on my domain controller, compiled the employee profile metrics, and pushed them up over the secure outbound HTTPS pipeline into the cloud staging database.
-* **Step 3: Reconciling the Metrics Staging Card:** I checked the incoming staging card to verify the data packets. The cloud dashboard successfully registered **3,052 users scanned** and staged **3,051 new users imported** along with **4 new groups**, matching my local pre-sync database numbers exactly.
+* **Step 3: Reconciling the Metrics Staging Card:**  The cloud dashboard successfully registered **3,052 users scanned** and staged **3,051 new users imported** along with **4 new groups**, matching my local pre-sync database numbers exactly.
 
 ![Live Sync Summary Metric Confirmation Inside Okta Console](sunday_1_sync_metrics.png)
 
@@ -88,12 +88,12 @@
 
 ###  1. Why I Needed Role-Based App Sign-In Policies
 * **The Security Problem:** Simply syncing users to the cloud isn't enough. If a hacker phishes a bank teller's password, they shouldn't be able to walk straight into sensitive banking applications. At the same time, forcing heavy security prompts on every low-risk app ruins the Single Sign-On (SSO) experience.
-* **The Zero Trust Solution:** I built a targeted **App Sign-In Policy** in Okta (`Zero Trust - Bank Teller Perimeter`) that evaluates sessions top-to-bottom. By scoping a priority rule specifically to **`SG-Teller-Team`**, Okta enforces **Step-Up Authentication** (requiring a password plus a phishing-resistant possession factor like **Okta Verify FastPass**) only when tellers access protected apps, while keeping low-risk SSO sessions frictionless.
+* **The Zero Trust Solution:** I built a targeted App Sign In policy in Okta (`Zero Trust - Bank Teller Perimeter`) that evaluates sessions top-to-bottom. By scoping a priority rule specifically to SG Teller Team  Okta enforces Step Up Authentication (requiring a password plus a phishing-resistant possession factor (like Okta Verify Fast Pass) only when tellers access protected apps, while keeping low-risk SSO sessions frictionless.
 
 ###  2. The Step-by-Step Security Fix
-* **Step 1: Resolving Staged User Group Mappings:** After last weekend's import, my synced Okta groups looked empty because Okta does not assign group memberships to **Staged** users—and my test user `teller3` lived outside my filtered `OU=Bank_Staff` scope. I activated a synced employee profile (`employee944`) inside Okta, added them to `SG-Teller-Team` on my on-premises Domain Controller, and ran an **Incremental Import** to sync the group membership cleanly.
-* **Step 2: Building the Zero Trust App Sign-In Policy:** I navigated to **Security -> Authentication Policies -> App sign-in** and created a custom perimeter policy to isolate teller authentication rules from general staff.
-* **Step 3: Enforcing Phishing-Resistant MFA Rules:** I configured a Priority 1 rule (`Strict Teller MFA Enforcement`) targeting `SG-Teller-Team` and set the access requirement to **Password + Another factor (Okta Verify FastPass)** with user interaction required.
+* **Step 1: Resolving Staged User Group Mappings:** After last weekend's import, my synced Okta groups looked empty because Okta does not assign group memberships to Staged  users—and my test user `teller3` lived outside my filtered `OU=Bank_Staff` scope. I activated a synced employee profile (`employee944`) inside Okta, added them to `SG-Teller-Team` on my on-premises Domain Controller, and ran an Incremental Import to sync the group membership cleanly.
+* **Step 2: Building the Zero Trust App Sign-In Policy:** I navigated to **Security then Authentication Policy's then App Sign in and created a custom perimeter policy to isolate teller authentication rules from general staff.
+* **Step 3: Enforcing Phishing-Resistant MFA Rules:** I configured a Priority 1 rule (`Strict Teller MFA Enforcement`) targeting `SG-Teller-Team` and set the access requirement to Password+ Another factor (Okta Verify Fast Pass) with user interaction required.
 
 ![Enabling Priority 1 Strict Teller MFA Enforcement Rule in Okta App Sign-In Policy](friday_2_teller_mfa_policy.png)
 
