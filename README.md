@@ -3,7 +3,7 @@
 I built a hybrid identity lab for a fictional bank, connecting my on-premises Active Directory environment to Okta, securing access with Zero Trust policies, and automating the employee identity lifecycle using PowerShell.
 
 **Key results:**
-- **3,052 users scanned, 3,051 new users imported and 4 new groups** through the Okta AD Agent.
+- 3,052 users scanned, 3,051 new users imported and 4 new groups through the Okta AD Agent.
 - Configured role-based MFA and network-based conditional access for bank tellers.
 - Automated Joiner-Mover-Leaver (JML) workflows, including RBAC, access revocation and SSO offboarding verification.
 
@@ -33,8 +33,8 @@ I built a hybrid identity lab for a fictional bank, connecting my on-premises Ac
 **November 6–8, 2026 | Objective:** Setting up the Hybrid Cloud Ingestion Bridge.
 
 - **Agent deployment:** To connect 3,000 bank users from my local server to the cloud securely, I deployed the Okta Active Directory Agent, which uses an outbound HTTPS connection without requiring incoming firewall ports.
-- **OU filtering:** I unchecked all default system containers and locked my configuration down to my custom `Bank_Staff` directory and its department OUs to avoid syncing unnecessary system accounts.
-- **Pre-sync audit:** I wrote a PowerShell audit script with try/catch error handling to find out how many users I had inside my Active Directory environment. The baseline was **3,052 users**.
+- **OU filtering:** I unchecked all default system containers and locked my configuration down to my custom Bank_Staff directory and its department OUs to avoid syncing unnecessary system accounts.
+- **Pre-sync audit:** I wrote a PowerShell audit script with try/catch error handling to find out how many users I had inside my Active Directory environment. The baseline was 3,052 users.
 - **Result:** A Full Import in Okta registered 3,052 users scanned, 3,051 new users imported and 4 new groups.
 
 **Troubleshooting:** My installer crashed at the 1% mark with a “Failed to configure update client” error. I removed the leftover program files and restarted my computer. After that I was able to successfully install the Okta Agent and verify that the service was running through PowerShell.
@@ -59,7 +59,7 @@ I built a hybrid identity lab for a fictional bank, connecting my on-premises Ac
 
 Simply syncing users to the cloud isn't enough. If a hacker phishes a bank teller's password, they shouldn't be able to walk straight into sensitive banking applications.
 
-I built the **Zero Trust - Bank Teller Perimeter** App Sign-In Policy and configured a Network Zone using `203.0.113.0/24` to simulate a trusted bank branch network.
+I built the Zero Trust - Bank Teller Perimeter App Sign-In Policy and configured a Network Zone using 203.0.113.0/24 to simulate a trusted bank branch network.
 
 | Priority | Policy rule | Access requirement |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ I built the **Zero Trust - Bank Teller Perimeter** App Sign-In Policy and config
 
 I bound the policy to the Okta Dashboard application so these conditional access rules evaluate user sign-ins.
 
-**Troubleshooting:** My synced Okta groups looked empty because users were staged and my test user was outside the filtered OU. I activated a synced employee, added them to `SG-Teller-Team` on my domain controller, and ran an Incremental Import to sync the group membership.
+**Troubleshooting:** My synced Okta groups looked empty because users were staged and my test user was outside the filtered OU. I activated a synced employee, added them to SG-Teller-Team on my domain controller, and ran an Incremental Import to sync the group membership.
 
 ![Configuring Priority 1 Geofence Block and Priority 2 In-Branch MFA Rules](saturday_2_geofence_rules.png)
 
@@ -82,13 +82,13 @@ I bound the policy to the Okta Dashboard application so these conditional access
 
 ## Joiner-Mover-Leaver (JML) Lifecycle Automation
 
-I simulated the full enterprise identity lifecycle for a mock employee, Chima Anochie, using PowerShell on my domain controller (`CFG-Bank-DC01`) and syncing each change into Okta via the Okta AD Agent.
+I simulated the full enterprise identity lifecycle for a mock employee, Chima Anochie, using PowerShell on my domain controller (CFG-Bank-DC01) and syncing each change into Okta via the Okta AD Agent.
 
 ### Part 1: Joiner
 
-I automated employee onboarding from an HR CSV file (`C:\NewestBankStaff.csv`) into on-premises Active Directory (`cfgmockbank.local`). The CSV file acted as a substitute for a true HR application like Workday or PeopleSoft.
+I automated employee onboarding from an HR CSV file (C:\NewestBankStaff.csv) into on-premises Active Directory (cfgmockbank.local). The CSV file acted as a substitute for a true HR application like Workday or PeopleSoft.
 
-- Used a PowerShell `switch` statement to map departments to their target OUs.
+- Used a PowerShell switch statement to map departments to their target OUs.
 - Verified that the user landed in the correct HR OU with a temporary password forced to reset at first logon.
 - Synced and activated the cloud identity in Okta without manual cloud account creation.
 
@@ -104,7 +104,7 @@ I automated employee onboarding from an HR CSV file (`C:\NewestBankStaff.csv`) i
 
 I transitioned Chima Anochie from Human Resources to a Branch Manager role. When employees transfer departments or get promoted, leaving old security group memberships behind accumulates unnecessary access over time.
 
-Using PowerShell with try/catch error handling, I removed his old HR group membership and added him to `SG-Branch-Managers` in one automated workflow.
+Using PowerShell with try/catch error handling, I removed his old HR group membership and added him to SG-Branch-Managers in one automated workflow.
 
 | Access | Before transfer | After transfer |
 | --- | --- | --- |
@@ -131,12 +131,12 @@ Using PowerShell with try/catch error handling, I removed his old HR group membe
 
 ### Part 3: Leaver
 
-Rather than taking the common shortcut of simply disabling an Active Directory account and assuming access is cut off, I configured a live **SAML 2.0 Single Sign-On (SSO)** session first and verified the assertion in the Okta System Log.
+Rather than taking the common shortcut of simply disabling an Active Directory account and assuming access is cut off, I configured a live SAML 2.0 Single Sign-On (SSO) session first and verified the assertion in the Okta System Log.
 
 I then tested the full offboarding sequence:
 
-1. **Account disablement:** Disabled the AD account using `Disable-ADAccount`.
-2. **Group removal:** Removed the user from `SG-Branch-Managers` using `Remove-ADGroupMember`.
+1. **Account disablement:** Disabled the AD account using Disable-ADAccount.
+2. **Group removal:** Removed the user from SG-Branch-Managers using Remove-ADGroupMember.
 3. **Downstream deprovisioning:** Ran an Incremental Import in Okta, verified the profile was deactivated and all assigned apps were removed.
 4. **Session and token revocation:** Used Clear User Sessions in Okta to revoke active sessions and OAuth tokens.
 
