@@ -29,6 +29,7 @@ During my on-premises Active Directory project, I relied on AI assistance to lea
    - [Joiner](#part-1-joiner)
    - [Mover](#part-2-mover)
    - [Leaver](#part-3-leaver)
+   - - [Okta REST API Integration and PowerShell Automation](#lab-okta-rest-api-integration-and-powershell-automation)
 
 ---
 
