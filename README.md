@@ -213,3 +213,68 @@ I used Clear User Sessions in Okta to revoke active sessions and OAuth tokens.
 ![Okta Clear User Sessions and Revoke Tokens](images13-okta-clear-user-sessions.png)
 
 **Key takeaway:** Simply disabling an Active Directory account is not enough to guarantee immediate cloud access revocation. Existing SSO sessions and tokens must also be addressed. Application-side sessions may require separate revocation.
+
+
+
+## **Lab: Okta REST API Integration and PowerShell Automation**
+
+**Date: December 11, 2026**
+
+The goal of this lab was to communicate directly with Okta through its REST API using PowerShell. I independently wrote scripts to retrieve user information, filter accounts based on their lifecycle status, and handle API request errors without manually searching through the Okta Admin Console.
+
+### **1. Creating an Okta API Token**
+
+- Created an SSWS API token in the Okta Admin Console.
+- Named the token PowerShell Lab.
+- Stored the API token in an environment variable instead of hardcoding it into my scripts.
+- Used Super Admin permissions for testing within my lab environment.
+
+![Okta API Token Creation](VirtualBox_CFG-Bank-DC01_11_12_2026_19_52_54.png)
+
+### **2. Retrieving an Individual User Through the REST API**
+
+- Wrote a PowerShell script using Invoke-RestMethod to send an HTTP GET request to the Okta Users API.
+- Configured the authorization and accept headers to authenticate the request and receive JSON data.
+- Retrieved the account information of a specific employee using their login.
+- Successfully returned the user's account status, profile attributes, unique ID and lifecycle information.
+- Implemented try/catch error handling to identify failed API requests.
+
+![Individual User API Request](VirtualBox_CFG-Bank-DC01_11_12_2026_20_01_35.png)
+
+### **3. Identifying Users Based on Account Status**
+
+- Modified the API endpoint to retrieve a collection of Okta users instead of an individual account.
+- Used a foreach loop to iterate through the returned users.
+- Implemented if and elseif statements to identify ACTIVE and STAGED accounts.
+- Displayed active accounts in green and staged accounts in yellow.
+- Successfully retrieved and classified accounts based on their lifecycle status.
+
+![User Status Automation Script](VirtualBox_CFG-Bank-DC01_11_12_2026_20_08_55.png)
+
+![Staged Account Results](VirtualBox_CFG-Bank-DC01_11_12_2026_20_09_04.png)
+
+![Active Account Results](VirtualBox_CFG-Bank-DC01_11_12_2026_20_09_16.png)
+
+### **4. Filtering Staged Accounts Using Where-Object**
+
+- Wrote another PowerShell script using Where-Object to filter the API response.
+- Retrieved only accounts with a STAGED lifecycle status from the returned collection.
+- Used a foreach loop to display the filtered accounts in red.
+- Demonstrated how account filtering can support identity auditing and lifecycle monitoring.
+
+![Staged Account Filtering](VirtualBox_CFG-Bank-DC01_11_12_2026_20_33_48.png)
+
+### **Key Takeaways**
+
+- Established direct communication between PowerShell and the Okta REST API.
+- Practiced API token authentication and credential handling.
+- Independently wrote PowerShell scripts using HTTP GET requests, foreach loops, conditional statements and Where-Object filtering.
+- Developed a better understanding of how IAM teams can retrieve and audit cloud identities programmatically.
+- Implemented error handling to troubleshoot unsuccessful API requests.
+
+### **Security Considerations and Future Improvements**
+
+The API token used Super Admin privileges for lab testing. In a production environment, I would follow the principle of least privilege and use appropriately scoped credentials.
+
+I also plan to implement API pagination, CSV reporting and API write operations to expand my IAM automation capabilities.
+
