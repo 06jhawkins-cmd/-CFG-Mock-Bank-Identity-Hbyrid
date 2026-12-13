@@ -279,3 +279,52 @@ The API token used Super Admin privileges for lab testing. In a production envir
 
 I also plan to implement API pagination, CSV reporting and API write operations to expand my IAM automation capabilities.
 
+
+
+## **Lab: Okta API Pagination and Group Access Auditing**
+
+**Date: December 12, 2026**
+
+Building on my previous REST API lab, I incorporated pagination into my PowerShell scripts and shifted my focus toward group and application access auditing.
+
+### **1. Upgrading to PowerShell 7**
+
+- Upgraded from PowerShell 5.1 to PowerShell 7 to simplify HTTP response header retrieval.
+- Transitioned to Visual Studio Code for scripting.
+
+### **2. Implementing API Pagination**
+
+- Retrieved the Link header to identify the next-page URL.
+- Used a while loop, regular expressions and an array to collect results across API responses.
+- Configured the loop to terminate when no additional pages were available.
+
+### **3. Auditing Okta Groups**
+
+- Wrote a PowerShell script to communicate with the Okta Groups API.
+- Retrieved group names, group types, creation dates and last updated timestamps.
+- Displayed results using color-coded output.
+
+![Okta Groups API](VirtualBox_CFG-Bank-DC01_12_12_2026_22_08_22.png)
+
+![Group Audit Results](VirtualBox_CFG-Bank-DC01_12_12_2026_22_08_34.png)
+
+### **4. Auditing Group-Based Application Assignments**
+
+- Used group IDs to retrieve assigned applications through the Okta REST API.
+- Successfully audited all 9 groups in my lab environment.
+- Identified assigned applications, application statuses and groups with no application assignments.
+
+![Group Application Audit](VirtualBox_CFG-Bank-DC01_12_12_2026_22_54_36.png)
+
+![Application Assignments](VirtualBox_CFG-Bank-DC01_12_12_2026_22_55_02.png)
+
+![Application Status Results](VirtualBox_CFG-Bank-DC01_12_12_2026_22_55_12.png)
+
+![Final Audit Results](VirtualBox_CFG-Bank-DC01_12_12_2026_22_55_19.png)
+
+### **Key Takeaways**
+
+- Implemented API pagination to support larger identity environments.
+- Automated group and application access auditing using PowerShell.
+- Strengthened my understanding of REST APIs and access governance.
+
