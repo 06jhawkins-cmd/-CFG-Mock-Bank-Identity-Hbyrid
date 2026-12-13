@@ -1,0 +1,97 @@
+$OktaDomain = "https://integrator-3875075.okta.com"
+$APIToken = $env:OKTA_API_TOKEN
+$Uri = "$OktaDomain/api/v1/groups"
+
+$Headers = @{
+    Authorization = "SSWS $APIToken"
+    Accept        = "application/json"
+}
+
+$AllGroups = @()
+
+try {
+    while ($Uri) {
+        $Groups = Invoke-RestMethod -Method Get -Uri $Uri -Headers $Headers -ErrorAction Stop -ResponseHeadersVariable ResponseHeaders
+        $AllGroups += $Groups
+
+        $Link = $ResponseHeaders["link"] -join ","
+        if ($Link -match '<([^>]+)>\s*;\s*rel="next"') {
+            $Uri = $Matches[1]
+        }
+        else {
+            $Uri = $null
+        }
+    }
+
+    foreach ($Group in $AllGroups) {
+        Write-Host "Group name: $($Group.profile.name)" -ForegroundColor Gray
+        Write-Host "Group Type: $($Group.type)" -ForegroundColor Green
+        Write-Host "Last Group Update: $($Group.lastUpdated)" -ForegroundColor Yellow
+        Write-Host "Group Creation Date: $($Group.created)" -ForegroundColor Magenta
+    }
+}
+catch {
+    Write-Error "API communication failed"
+    Write-Error "$($_.Exception.Message)"
+}
+
+
+$OktaDomain="https://integrator-3875075.okta.com"
+$APIToken=$env:OKTA_API_TOKEN
+$Uri="$OktaDomain/api/v1/groups"
+
+$Headers=@{
+    Authorization="SSWS $APIToken"
+    Accept="application/json"
+}
+
+$AllGroups=@()
+
+try{
+    while($Uri){
+
+        $Groups=Invoke-RestMethod -Method Get -Uri $Uri -Headers $Headers -ErrorAction Stop -ResponseHeadersVariable ResponseHeaders
+
+        $AllGroups+=$Groups
+
+        $Link=$ResponseHeaders["Link"] -join ","
+
+        if($Link -match '<([^>]+)>\s*;\s*rel="next"'){
+            $Uri=$Matches[1]
+        }
+        else{
+            $Uri=$null
+        }
+    }
+
+    Write-Host "Total groups: $($AllGroups.Count)"
+
+    foreach($Group in $AllGroups){
+
+        $GroupID=$Group.id
+
+        $Uri="$OktaDomain/api/v1/groups/$GroupID/apps"
+
+        $Apps=Invoke-RestMethod -Method Get -Uri $Uri -Headers $Headers -ErrorAction Stop
+
+        Write-Host "Group: $($Group.profile.name)" -ForegroundColor Cyan
+
+        if($Apps.Count -eq 0){
+            Write-Host "No applications assigned" -ForegroundColor Yellow
+        }
+        else{
+            foreach($App in $Apps){
+
+                Write-Host "Application: $($App.label)" -ForegroundColor Green
+                Write-Host "Status: $($App.status)"
+
+            }
+        }
+
+        Write-Host "----------------------------"
+    }
+}
+catch{
+    Write-Error "API Communication failed"
+    Write-Error "$($_.Exception.Message)"
+}
