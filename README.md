@@ -328,3 +328,39 @@ Building on my previous REST API lab, I incorporated pagination into my PowerShe
 - Automated group and application access auditing using PowerShell.
 - Strengthened my understanding of REST APIs and access governance.
 
+
+## **Lab: Okta System Log Auditing and CSV Reporting**
+
+**Date: December 13, 2026**
+
+Building on my previous REST API labs, I wrote a PowerShell script to retrieve Okta system logs and generate a CSV audit report.
+
+### **1. Retrieving Okta System Logs**
+
+- Communicated with the Okta System Log API using HTTP GET requests.
+- Retrieved system logs from the previous 24 hours.
+- Incorporated pagination using response headers, while loops and arrays.
+
+![Okta System Log API](VirtualBox_CFG-Bank-DC01_13_12_2026_14_16_08.png)
+
+### **2. Exporting Audit Results to CSV**
+
+- Used PSCustomObject to organize usernames, timestamps, event types, IP addresses and event outcomes.
+- Created a Reports directory and exported the audit results using Export-Csv.
+- Successfully generated a CSV report containing Okta system activity.
+
+![PowerShell CSV Export](VirtualBox_CFG-Bank-DC01_13_12_2026_14_16_26.png)
+
+![Okta System Log Audit Report](Okta-System-Log-Redacted.png)
+
+### **3. Exploring Scheduled Automation**
+
+- Explored automating audit reports using Windows Task Scheduler.
+- Identified credential management challenges involving API tokens and session-specific environment variables.
+- Plan to implement secure scheduled automation in a future IAM architecture project.
+
+### **Key Takeaways**
+
+- Automated system log retrieval and CSV reporting.
+- Reinforced my understanding of API pagination.
+- Identified credential management requirements for unattended IAM automation.
