@@ -329,44 +329,6 @@ Building on my previous REST API lab, I incorporated pagination into my PowerShe
 - Strengthened my understanding of REST APIs and access governance.
 
 
-## **Lab: Okta System Log Auditing and CSV Reporting**
-
-**Date: December 13, 2026**
-
-Building on my previous REST API labs, I wrote a PowerShell script to retrieve Okta system logs and generate a CSV audit report.
-
-### **1. Retrieving Okta System Logs**
-
-- Communicated with the Okta System Log API using HTTP GET requests.
-- Retrieved system logs from the previous 24 hours.
-- Incorporated pagination using response headers, while loops and arrays.
-
-![Okta System Log API](VirtualBox_CFG-Bank-DC01_13_12_2026_14_16_08.png)
-
-### **2. Exporting Audit Results to CSV**
-
-- Used PSCustomObject to organize usernames, timestamps, event types, IP addresses and event outcomes.
-- Created a Reports directory and exported the audit results using Export-Csv.
-- Successfully generated a CSV report containing Okta system activity.
-
-![PowerShell CSV Export](VirtualBox_CFG-Bank-DC01_13_12_2026_14_16_26.png)
-
-![Okta System Log Audit Report](Okta-System-Log-Redacted.png)
-
-### **3. Exploring Scheduled Automation**
-
-- Explored automating audit reports using Windows Task Scheduler.
-- Identified credential management challenges involving API tokens and session-specific environment variables.
-- Plan to implement secure scheduled automation in a future IAM architecture project.
-
-### **Key Takeaways**
-
-- Automated system log retrieval and CSV reporting.
-- Reinforced my understanding of API pagination.
-- Identified credential management requirements for unattended IAM automation.
-
-
-
 ## **Lab: Hybrid Identity Integration with Microsoft Entra ID**
 
 **Date: December 18, 2026**
@@ -386,7 +348,7 @@ I extended my existing CFG Mock Bank infrastructure into Microsoft Entra ID usin
 - Troubleshot administrator authentication and domain credential errors.
 - Configured a dedicated AD connector account.
 
-![Directory Configuration](VirtualBox_CFG-Bank-DC01_18_12_2026_22_04_06(1).png)
+![Directory Configuration](VirtualBox_CFG-Bank-DC01_18_12_2026_22_04_06.png)
 
 ### **3. UPN Mapping and Synchronization Scope**
 
@@ -412,18 +374,18 @@ I extended my existing CFG Mock Bank infrastructure into Microsoft Entra ID usin
 - Monitored the initial synchronization cycle using Synchronization Service Manager.
 - Successfully imported 3,068 on-premises directory objects.
 
-![Configuration Complete](VirtualBox_CFG-Bank-DC01_18_12_2026_22_19_47(1).png)
+![Configuration Complete](VirtualBox_CFG-Bank-DC01_18_12_2026_22_19_47.png)
 
-![Synchronization Monitoring](VirtualBox_CFG-Bank-DC01_18_12_2026_22_21_36(1).png)
+![Synchronization Monitoring](VirtualBox_CFG-Bank-DC01_18_12_2026_22_21_36.png)
 
 ### **6. User and Security Group Validation**
 
 - Verified synchronized employee accounts and five bank security groups in Entra ID.
 - Confirmed a total of 3,062 users across synchronized and cloud-only identities.
 
-![Synchronized Users](VirtualBox_CFG-Bank-DC01_18_12_2026_22_34_31(1).png)
+![Synchronized Users](VirtualBox_CFG-Bank-DC01_18_12_2026_22_34_31.png)
 
-![Synchronized Security Groups](VirtualBox_CFG-Bank-DC01_18_12_2026_22_34_40(1).png)
+![Synchronized Security Groups](VirtualBox_CFG-Bank-DC01_18_12_2026_22_34_40.png)
 
 ### **7. Password Hash Synchronization Validation**
 
@@ -431,4 +393,4 @@ I extended my existing CFG Mock Bank infrastructure into Microsoft Entra ID usin
 - Validated PHS using a synchronized Teller account's existing AD password.
 - Confirmed successful primary authentication and an additional authentication registration prompt.
 
-![Hybrid Authentication Validation](VirtualBox_CFG-Bank-DC01_18_12_2026_22_52_31(1).png)
+![Hybrid Authentication Validation](VirtualBox_CFG-Bank-DC01_18_12_2026_22_52_31.png)
