@@ -364,3 +364,71 @@ Building on my previous REST API labs, I wrote a PowerShell script to retrieve O
 - Automated system log retrieval and CSV reporting.
 - Reinforced my understanding of API pagination.
 - Identified credential management requirements for unattended IAM automation.
+
+
+
+## **Lab: Hybrid Identity Integration with Microsoft Entra ID**
+
+**Date: December 18, 2026**
+
+I extended my existing CFG Mock Bank infrastructure into Microsoft Entra ID using Entra Connect Sync, establishing a multi-platform hybrid identity environment across Active Directory, Okta and Entra ID.
+
+### **1. Entra Connect Installation**
+
+- Installed Entra Connect Sync on Windows Server 2022.
+- Configured Password Hash Synchronization (PHS) for cloud authentication using existing AD credentials.
+
+![Password Hash Synchronization](VirtualBox_CFG-Bank-DC01_18_12_2026_21_47_16.webp)
+
+### **2. Directory Connector Configuration**
+
+- Connected my on-premises AD forest to Microsoft Entra ID.
+- Troubleshot administrator authentication and domain credential errors.
+- Configured a dedicated AD connector account.
+
+![Directory Configuration](VirtualBox_CFG-Bank-DC01_18_12_2026_22_04_06(1).webp)
+
+### **3. UPN Mapping and Synchronization Scope**
+
+- Configured an alternative UPN suffix while preserving existing Okta identity mappings.
+- Implemented OU filtering to synchronize the Bank_Staff OU.
+
+![UPN Mapping](VirtualBox_CFG-Bank-DC01_18_12_2026_22_10_11.webp)
+
+![OU Filtering](VirtualBox_CFG-Bank-DC01_18_12_2026_22_10_02.webp)
+
+### **4. Identity Matching and Source Anchor**
+
+- Configured mS-DS-ConsistencyGuid as the source anchor for persistent identity matching.
+- Enabled synchronization for all eligible users and devices within the selected scope.
+
+![Source Anchor](VirtualBox_CFG-Bank-DC01_18_12_2026_22_12_58.webp)
+
+![Synchronization Filtering](VirtualBox_CFG-Bank-DC01_18_12_2026_22_13_32.webp)
+
+### **5. Initial Directory Synchronization**
+
+- Enabled automatic directory synchronization.
+- Monitored the initial synchronization cycle using Synchronization Service Manager.
+- Successfully imported 3,068 on-premises directory objects.
+
+![Configuration Complete](VirtualBox_CFG-Bank-DC01_18_12_2026_22_19_47(1).webp)
+
+![Synchronization Monitoring](VirtualBox_CFG-Bank-DC01_18_12_2026_22_21_36(1).webp)
+
+### **6. User and Security Group Validation**
+
+- Verified synchronized employee accounts and five bank security groups in Entra ID.
+- Confirmed a total of 3,062 users across synchronized and cloud-only identities.
+
+![Synchronized Users](VirtualBox_CFG-Bank-DC01_18_12_2026_22_34_31(1).webp)
+
+![Synchronized Security Groups](VirtualBox_CFG-Bank-DC01_18_12_2026_22_34_40(1).webp)
+
+### **7. Password Hash Synchronization Validation**
+
+- Troubleshot an initial employee authentication failure.
+- Validated PHS using a synchronized Teller account's existing AD password.
+- Confirmed successful primary authentication and an additional authentication registration prompt.
+
+![Hybrid Authentication Validation](VirtualBox_CFG-Bank-DC01_18_12_2026_22_52_31(1).webp)
