@@ -30,7 +30,8 @@ During my on-premises Active Directory project, I relied on AI assistance to lea
    - [Mover](#part-2-mover)
    - [Leaver](#part-3-leaver)
 4. -  [Okta REST API Integration and PowerShell Automation](#lab-okta-rest-api-integration-and-powershell-automation)
-
+5. [Microsoft Entra ID - JML Lifecycle Automation](#microsoft-entra-id---jml-lifecycle-automation)
+   - [Entra ID Joiner](#entra-id-joiner)
 ---
 
 ## Weekend 1: Okta Cloud Directory Federation
