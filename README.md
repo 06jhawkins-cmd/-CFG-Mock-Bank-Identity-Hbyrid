@@ -394,3 +394,69 @@ I extended my existing CFG Mock Bank infrastructure into Microsoft Entra ID usin
 - Confirmed successful primary authentication and an additional authentication registration prompt.
 
 ![Hybrid Authentication Validation](VirtualBox_CFG-Bank-DC01_18_12_2026_22_52_31.png)
+
+
+
+
+
+## **Microsoft Entra ID - JML Lifecycle Automation**
+
+### **Entra ID Joiner**
+
+**Date: December 25, 2026**
+
+I automated the onboarding process for a new retail bank teller within my existing CFG Mock Bank hybrid identity environment, from initial account creation in Active Directory to cloud identity synchronization and group-based application assignment in Microsoft Entra ID.
+
+### **1. Employee CSV File Creation**
+
+- Created a CSV file containing the new employee's first name, last name, SamAccountName, job title and department.
+- Used PowerShell to generate and export the employee data for automated onboarding.
+
+![Employee CSV Creation](VirtualBox_CFG-Bank-DC01_25_12_2026_21_49_43.png)
+
+### **2. PowerShell Onboarding Automation**
+
+- Imported the employee CSV file into my existing PowerShell onboarding script.
+- Modified my script to include department and job title attributes during account creation.
+- Used a switch statement to determine the appropriate organizational unit based on the employee's department.
+- Implemented automatic security group assignment using Add-ADGroupMember.
+- Used try/catch error handling to manage provisioning errors.
+- Successfully provisioned the new employee in the Tellers OU and assigned the account to SG-Teller-Team.
+
+![PowerShell Onboarding Automation](VirtualBox_CFG-Bank-DC01_25_12_2026_22_20_03.png)
+
+### **3. Active Directory Account Validation**
+
+- Verified that the new employee account was successfully created in on-premises Active Directory.
+- Reviewed the employee's account properties to confirm successful provisioning.
+
+![Active Directory Account Validation](VirtualBox_CFG-Bank-DC01_25_12_2026_23_22_08.png)
+
+### **4. Hybrid Identity Synchronization**
+
+- Imported the ADSync module using Windows PowerShell 5.1.
+- Manually initiated a delta synchronization cycle using Entra Connect Sync.
+- Successfully triggered incremental synchronization of directory changes from Active Directory to Microsoft Entra ID.
+
+![Delta Synchronization](VirtualBox_CFG-Bank-DC01_25_12_2026_22_31_22.png)
+
+### **5. Cloud Identity and Security Group Validation**
+
+- Verified that the newly provisioned employee account appeared in Microsoft Entra ID.
+- Confirmed that the employee's SG-Teller-Team membership was synchronized from on-premises Active Directory.
+- Validated the propagation of the employee's identity and security group membership across the hybrid environment.
+
+![Synchronized Employee Account](VirtualBox_CFG-Bank-DC01_25_12_2026_22_32_50.png)
+
+![Synchronized Security Group Membership](VirtualBox_CFG-Bank-DC01_25_12_2026_22_33_13.png)
+
+### **6. Group-Based Application Assignment**
+
+- Added Salesforce as an enterprise application in Microsoft Entra ID.
+- Assigned SG-Teller-Team to the Salesforce enterprise application with the Standard Platform User role.
+- Demonstrated how security group membership can be used to manage application assignments through Role-Based Access Control (RBAC).
+- Established the foundation for automated application access during employee onboarding.
+
+
+
+![Salesforce Group-Based Application Assignment](VirtualBox_CFG-Bank-DC01_25_12_2026_23_15_02.png)
