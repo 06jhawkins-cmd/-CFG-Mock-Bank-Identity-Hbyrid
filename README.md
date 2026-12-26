@@ -25,7 +25,7 @@ During my on-premises Active Directory project, I relied on AI assistance to lea
 
 1. [Weekend 1: Okta Cloud Directory Federation](#weekend-1-okta-cloud-directory-federation)
 2. [Weekend 2: Hybrid Zero Trust & Conditional Access MFA](#weekend-2-hybrid-zero-trust--conditional-access-mfa)
-3. [Joiner-Mover-Leaver (JML) Lifecycle Automation](#joiner-mover-leaver-jml-lifecycle-automation)
+3. [Okta Joiner-Mover-Leaver (JML) Lifecycle Automation](#joiner-mover-leaver-jml-lifecycle-automation)
    - [Joiner](#part-1-joiner)
    - [Mover](#part-2-mover)
    - [Leaver](#part-3-leaver)
