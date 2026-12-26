@@ -5,7 +5,8 @@ Csv Sucesfully Created at C:/NewestBankStaff.csv
 
 Import-Module ActiveDirectory
 
-$NewEmployees = Import-Csv -Path "C:\NewestBankStaff.csv"
+$NewEmployees = Import-Csv -Path "C:\NewBankMember.csv"
+$TargetGroup="SG-Teller-Team"
 
 foreach ($User in $NewEmployees) {
 
@@ -25,11 +26,14 @@ foreach ($User in $NewEmployees) {
         Path                  = $TargetOU
         AccountPassword       = (ConvertTo-SecureString "Reset2026!" -AsPlainText -Force)
         ChangePasswordAtLogon = $true
-    }
-
+        Department            =$User.Department
+        Title                 =$User.Title
     
-    try {
+    }
+    
+    try{
     New-ADUser @UserAttributes -ErrorAction Stop
+    Add-ADGroupMember -Identity $TargetGroup -Members $User.SamAccountName
 
     Write-Host "SUCCESS: Created user and placed user into $TargetOU $($User.SamAccountName)" -ForegroundColor Green
 }
@@ -38,4 +42,5 @@ catch {
     Write-Host "Reason: $($_.Exception.Message)"
 
 }
+    
 }
