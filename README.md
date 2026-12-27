@@ -461,3 +461,47 @@ I automated the onboarding process for a new retail bank teller within my existi
 
 
 ![Salesforce Group-Based Application Assignment](VirtualBox_CFG-Bank-DC01_25_12_2026_23_15_02.png)
+
+
+
+
+### **Entra ID Mover**
+
+**Date: December 26, 2026**
+
+I simulated an employee promotion from a Retail Bank Teller to a Branch Manager within my existing CFG Mock Bank hybrid identity environment. The goal was to modify the employee's access based on their new role while removing unnecessary permissions associated with their previous position.
+
+### **1. Previous Security Group Removal**
+
+- Removed Daniel Mitchell from SG-Teller-Team in on-premises Active Directory.
+- Verified that the employee was no longer a member of the previous security group.
+- Applied the principle of least privilege to prevent privilege accumulation.
+
+![Previous Security Group Removal](VirtualBox_CFG-Bank-DC01_26_12_2026_22_56_29.png)
+
+### **2. New Security Group Assignment**
+
+- Added the employee to SG-Branch-Managers based on his new role.
+- Verified the updated security group membership in Active Directory.
+- Demonstrated Role-Based Access Control (RBAC) during an employee role transition.
+
+![New Security Group Assignment](VirtualBox_CFG-Bank-DC01_26_12_2026_22_56_39.png)
+
+### **3. Hybrid Identity Synchronization**
+
+- Initiated a delta synchronization cycle using Entra Connect Sync.
+- Synchronized the updated security group memberships from Active Directory to Microsoft Entra ID.
+
+### **4. Cloud Security Group Validation**
+
+- Verified the employee's membership in SG-Branch-Managers within Microsoft Entra ID.
+- Confirmed that the updated group assignment successfully propagated across the hybrid identity environment.
+
+![Entra ID Security Group Validation](VirtualBox_CFG-Bank-DC01_26_12_2026_22_58_55.png)
+
+### **5. Application Access Considerations**
+
+- Removed the employee from the security group associated with the Salesforce enterprise application assignment.
+- Demonstrated how group-based application assignments can support access removal during employee role transitions.
+
+Since Salesforce SSO and SCIM provisioning were not configured, application-level deprovisioning and session revocation were outside the scope of this lab.
