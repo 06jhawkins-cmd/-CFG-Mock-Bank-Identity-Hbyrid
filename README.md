@@ -506,3 +506,80 @@ I simulated an employee promotion from a Retail Bank Teller to a Branch Manager 
 - Demonstrated how group-based application assignments can support access removal during employee role transitions.
 
 Since Salesforce SSO and SCIM provisioning were not configured, application-level deprovisioning and session revocation were outside the scope of this lab.
+
+
+
+
+### **Entra ID Leaver**
+
+**Date: December 27, 2026**
+
+For the final portion of my JML lifecycle lab, I simulated the offboarding of Daniel Mitchell, the employee I previously onboarded as a Retail Bank Teller and later promoted to Branch Manager.
+
+My objective was to remove his existing access, disable his on-premises identity and remove his account from the Microsoft Entra ID synchronization scope.
+
+### **1. Reviewing Existing Access**
+
+- Reviewed the employee's existing security group memberships in Microsoft Entra ID.
+- Confirmed that the employee was still a member of SG-Branch-Managers following the previous Mover lab.
+- Identified the group membership that needed to be removed during offboarding.
+
+![Existing Branch Manager Membership](VirtualBox_CFG-Bank-DC01_26_12_2026_22_58_55%281%29.png)
+
+![Employee Group Membership](VirtualBox_CFG-Bank-DC01_27_12_2026_20_45_02.png)
+
+### **2. Removing Existing Security Group Membership**
+
+- Navigated Active Directory Users and Computers (ADUC).
+- Removed the employee from SG-Branch-Managers.
+- Initiated a delta synchronization to reflect the membership changes in Microsoft Entra ID.
+- Verified that the employee no longer belonged to any groups in Entra ID.
+
+![Removing Security Group Membership](VirtualBox_CFG-Bank-DC01_27_12_2026_20_47_19.png)
+
+![Cloud Group Removal Validation](VirtualBox_CFG-Bank-DC01_27_12_2026_20_49_15.png)
+
+### **3. Account Deactivation and Synchronization Scope**
+
+One important lesson I took from my previous Okta JML lab was the importance of managing offboarded identities across both on-premises and cloud environments.
+
+- Disabled the employee's on-premises Active Directory account.
+- Created a dedicated Disabled Users security group to organize offboarded identities.
+- Added the employee to the Disabled Users security group.
+- Moved the employee's account outside the Bank_Staff OU synchronization scope.
+- Initiated another delta synchronization to reflect the changes in Microsoft Entra ID.
+
+This allowed me to retain the employee's on-premises identity while removing it from the active cloud directory.
+
+![Disabled Users Security Group](VirtualBox_CFG-Bank-DC01_27_12_2026_20_54_16.png)
+
+### **4. Cloud Identity Removal and Validation**
+
+- Searched for the employee's account in Microsoft Entra ID following synchronization.
+- Confirmed that the employee was no longer present in the active users directory.
+- Attempted to authenticate using the employee's previous username.
+- Observed an unsuccessful sign-in attempt.
+
+![Cloud Identity Removal](VirtualBox_CFG-Bank-DC01_27_12_2026_20_57_09.png)
+
+![Authentication Validation](VirtualBox_CFG-Bank-DC01_27_12_2026_20_59_49.png)
+
+### **5. Manual Administration vs. PowerShell Automation**
+
+Although I used PowerShell automation during the Joiner portion of this lab, I intentionally used ADUC for the Mover and Leaver portions.
+
+Since I was managing a single identity, writing an entirely new automation script would have been less efficient than performing the necessary changes directly through ADUC.
+
+I also wanted to demonstrate my ability to navigate Active Directory's administrative interface and perform identity lifecycle operations without relying entirely on scripting.
+
+This reinforced my understanding that automation should be implemented where it provides operational value, rather than simply for the sake of automation.
+
+### **6. Enterprise Application Integration and Lab Scope**
+
+I understand that enterprise identity lifecycle management can involve SAML or OpenID Connect for authentication, SCIM or API-based provisioning, application entitlement management and session revocation.
+
+Although I demonstrated group-based enterprise application assignments during this lab, I did not configure full SSO or automated application provisioning. Application-level deprovisioning and session revocation were therefore outside the scope of this demonstration.
+
+My primary career focus is IAM analysis. However, I intentionally incorporate IAM engineering concepts into my labs because understanding how identity infrastructure operates helps me become a more effective analyst.
+
+Understanding the technical implementation behind identity provisioning, access assignments and deprovisioning allows me to better evaluate access controls, investigate discrepancies and identify potential security risks.
