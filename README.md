@@ -33,7 +33,7 @@ During my on-premises Active Directory project, I relied on AI assistance to lea
 5. [Microsoft Entra ID - JML Lifecycle Automation](#microsoft-entra-id---jml-lifecycle-automation)
    - [Entra ID Joiner](#entra-id-joiner)
    -  [Entra ID Mover](#entra-id-mover)
----
+---  [Entra ID Leaver](#entra-id-leaver)
 
 ## Weekend 1: Okta Cloud Directory Federation
 
